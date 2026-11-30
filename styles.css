@@ -1,0 +1,32 @@
+* {
+    box-sizing: border-box;
+}
+
+body{
+    background-color: rgb(239, 236, 225);
+    font-family: fantasy;
+}
+
+header{
+    text-align: center;
+    padding: 35px 20px;
+    background-color: rgb(210, 230, 202);
+    margin: 4%;
+    border-radius: 50px;
+    h1 {
+        font-size: 76px;
+        margin: 0;
+        letter-spacing: 4px;
+        line-height: 1.2;
+    }
+    p {
+        color: #232222;
+        margin: 8px 0 0;
+        font-size: 20px;
+    }
+}
+
+.cart{
+    background-color: #232222;
+    
+}
