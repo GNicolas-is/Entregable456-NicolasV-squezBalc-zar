@@ -1,0 +1,131 @@
+    * {
+        box-sizing: border-box;
+    }
+
+    body{
+        background-color: rgb(62, 61, 58);
+        font-family: fantasy;
+    }
+
+    header{
+        text-align: center;
+        padding: 35px 20px;
+        background-color: rgb(210, 230, 202);
+        h1 {
+            font-size: 76px;
+            margin: 0;
+            letter-spacing: 4px;
+            line-height: 1.2;
+        }
+        p{
+            color: black;
+        }
+    }
+
+    h2{
+        color: rgb(153, 157, 143);
+        font-size: 240%;
+    }
+
+    .container {
+        max-width: 1350px;
+        margin: 35px auto;
+        padding: 0 20px;
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 30px;
+        align-items: start;
+        h3{
+            color: rgb(125, 173, 106);
+        }
+    }
+
+    .menu-options {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+
+        h2 {
+            font-size: 240%;
+            margin: 0;
+        }
+    }
+
+    .options{
+        padding: 0.5rem;
+        background-color: rgb(234, 213, 190);
+        border-radius: 10px;
+    }
+
+    .panel {
+        padding: 30px;
+        box-shadow: 0 5px 20px #00000012;
+    }
+
+    .category{
+        background-color: rgba(250, 235, 215, 0.936);
+        padding: 5%;
+        margin: 50px;
+        border-radius: 50px;
+    }
+
+    .profile {
+        position: sticky;
+        top: 20px;
+        text-align: center;
+    }
+
+    .my-menu{
+        background-color: rgba(250, 235, 215, 0.936);
+        padding: 5%;
+        margin: 50px;
+        border-radius: 50px;
+    }
+
+    .profile-dish{
+
+    }
+    #first-plate-profile{
+        font-size: 0.7rem;
+
+    }
+
+    #desert-plate-profile{
+        font-size: 0.7rem;
+        
+    }
+
+    #drink-plate-profile{
+        font-size: 0.7rem;
+    }
+
+    p{
+        color: red;
+    }
+
+    .btn-menu {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        margin-top: 20px;
+    }
+
+    .btn {
+        border: 0;
+        border-radius: 20px;
+        padding: 0.8rem;
+        cursor: pointer;
+    }
+
+    .primary {
+        background-color: rgb(33, 174, 213);
+    }
+
+    .danger {
+        background-color: rgba(255, 0, 0, 0.492);
+    }
+
+    hr{
+        color: black;
+    }

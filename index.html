@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="style.css">
     <script src="/Entregable456-NicolasV-squezBalc-zar/js/script.js" defer></script>
     <title>Actividad Menú</title>
 </head>
@@ -11,30 +11,32 @@
     <header>
         <h1>Menú de comida</h1>
         <p>Diseña tu menú</p>
-        <button id="more-options" class="options">Otras opciones</button>
     </header>
 
 
     <main class="container">
         <section class="panel">
+            <div class="menu-options">
+                <h2>Personaliza tu menú</h2>
+                <button type="button" id="more-options" class="options">Otras opciones</button>
+            </div>
             <div id="cart">
                 <div class="category">
-                    <h2>Escoge un primer plato</h2>
-                        <div id="first-plate" class="plates">
-
-
-                        </div>
-                </div>
-                <div class="category">
-                    <h2>Escoge un postre</h2>
-                    <div id="deserts" class="plates">
-                        
+                    <h3>Escoge un primer plato</h3>
+                    <div id="menu-first" class="plates">
+                        <!--Aquí voy a meter los botones con imgs-->
                     </div>
                 </div>
                 <div class="category">
-                    <h2>Escoge una bebida</h2>
-                    <div id="drinks" class="plates">
-                        
+                    <h3>Escoge un postre</h3>
+                    <div id="menu-desert" class="plates">
+                        <!--Aquí voy a meter los botones con imgs-->
+                    </div>
+                </div>
+                <div class="category">
+                    <h3>Escoge una bebida</h3>
+                    <div id="menu-drink" class="plates">
+                        <!--Aquí voy a meter los botones con imgs-->
                     </div>
                 </div>
             </div>
@@ -42,8 +44,38 @@
 
         <aside class="my-menu">
             <h2>Tu menú</h2>
-            <div id="cate">
+            <p>Has escogido: <span id="counter">0</span>/3</p>
+            <hr>
+            <div class="profile-dish">
+                <h3>Tu primero</h3>
                 
+                <div id="chosen-main">
+                    <p class="no-selected">No has escogido un primer plato</p>
+                </div>
+                <!--Aquí los escogido por el cliente-->
+            </div>
+            <hr>
+            <div class="profile-dish">
+                <h3>Tu Postre</h3>
+
+                <div id="chosen-desert">
+                    <p class="no-selected">No has escogido un postre</p>
+                </div>
+                <!--Aquí voy a meter los botones con imgs-->
+            </div>
+            <hr>
+            <div class="profile-dish" >
+                <h3>Tu bebida</h3>
+
+                <div id="chosen-drink">
+                    <p class="no-selected">No has escogido una bebida</p>
+                </div>
+                <!--Aquí voy a meter los botones con imgs-->
+            </div>
+            <hr>
+            <div class="btn-menu">
+                <button type="button" class="btn primary" id="save-menu">Guardar menú</button>
+                <button type="button" class="btn danger" id="delete-menu">Eliminar menú</button>
             </div>
         </aside>                
     </main>
