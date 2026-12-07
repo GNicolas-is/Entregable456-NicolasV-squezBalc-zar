@@ -27,6 +27,17 @@
         font-size: 240%;
     }
 
+    img{
+        display: block;
+        width: 8rem;
+        height: 8rem;
+    }
+
+    .selected{
+        border-radius: 10px;
+        background-color: rgb(239, 158, 52);
+    }
+
     .container {
         max-width: 1600px;
         margin: 35px auto; 
