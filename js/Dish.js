@@ -1,9 +1,10 @@
-export class Dish {
-    constructor(category,number,name,image,document){
+export class Dish{
+    constructor(category,number,name,image){
         this.category = category;
         this.number = number;
         this.name = name;
         this.image = image;
+        this.document = null;
     }
 
     createCard(){
