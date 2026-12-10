@@ -25,6 +25,7 @@ export class Menu{
         for(const number of numbers){
             this.dishes.push(new Dish(category,number,name+number,"img/"+name+number+".png"));
         }
+        
     }
 
     randomPlates(){
@@ -66,8 +67,4 @@ export class Menu{
         localStorage.setItem('menu',JSON.stringify(saved));
         return true;
     }
-
-    
-
-
 }
