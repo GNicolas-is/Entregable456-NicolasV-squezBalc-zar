@@ -36,13 +36,21 @@ export class Menu{
         this.createDishes("drink","bebida",2,5);
     }
 
-    selectPlate(dish){
-        this.dishes.forEach(d => {
-            if(d.category === dish.category){
-                d.activeCard(d === dish);
+    selectPlate(section,dish){
+    /**
+     * Con burbujeo, un addEventListener en el 
+     * menu-first(donde van los platos(botones)),
+     * y si el target es igual a "BUTTON" 
+     * se les quita la clase selected a todos y se le pone solo a uno 
+     */
+        section.addEventListener('click',(event)=>{
+            if(event.target.tagName === "BUTTON"){
+                this.dishes.forEach(d => {
+                    d.activeCard(false);
+                    dish.activeCard(true);
+                })
             }
-        });
-        this.chosenDishes[dish.category] = dish;
+        })
     }
 
     isComplete(){

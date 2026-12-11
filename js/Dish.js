@@ -11,7 +11,6 @@ export class Dish{
         //Creo un btn que dentro de el tenga que tener una img y su nombre
         const btnDishe = document.createElement("button");
         btnDishe.type = "button";
-        btnDishe.classList = "plato"; 
         const namePlate = document.createElement("span");
         namePlate.textContent = this.name;
         //Creo el elemento img y le añado la imagen del obj
