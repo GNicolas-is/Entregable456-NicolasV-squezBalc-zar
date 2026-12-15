@@ -5,16 +5,27 @@ const menuDesert = document.getElementById('menu-desert');
 const menuDrink = document.getElementById('menu-drink');
 const moreOptions = document.getElementById('more-options');
 
-const resulFirst = document.getElementById('result-first-image');
-const resulDesert = document.getElementById('result-desert-image');
-const resulDrink = document.getElementById('result-drink-image');
+const resultFirst = document.getElementById('result-first-image');
+const resultDesert = document.getElementById('result-desert-image');
+const resultDrink = document.getElementById('result-drink-image');
 const counterMyMenu = document.getElementById('counter');
 
 const containerBtns = document.querySelector('.btn-menu');
-const menssage = document.getElementById('btn-menu');
+const menssage = document.getElementById('message');
 
 const menu = new Menu();
 menu.randomPlates();
+
+if(localStorage.length > 0){
+    const menu = localStorage.getItem('menu');
+    const recovered = JSON.parse(menu);
+    const menuRecovered = new Menu(
+
+    )
+
+}else{
+    console.log('No hay nada en el LocalStorage');
+}
 
 menu.dishes.forEach(dish => {
     const card = dish.createCard();
@@ -23,25 +34,25 @@ menu.dishes.forEach(dish => {
         menu.selectPlate(dish);
 
         if(dish.category === 'first' ){
-            resulFirst.src = dish.image;
-            resulFirst.removeAttribute('hidden');
-            if(resulFirst.nextElementSibling){
-                resulFirst.nextElementSibling;
-                resulFirst.nextElementSibling.setAttribute('hidden','hidden');
+            resultFirst.src = dish.image;
+            resultFirst.removeAttribute('hidden');
+            if(resultFirst.nextElementSibling){
+                resultFirst.nextElementSibling;
+                resultFirst.nextElementSibling.setAttribute('hidden','hidden');
             }
         }else if(dish.category === "desert"){
-            resulDesert.src = dish.image;
-            resulDesert.removeAttribute('hidden');
-            if(resulDesert.nextElementSibling){
-                resulDesert.nextElementSibling;
-                resulDesert.nextElementSibling.setAttribute('hidden','hidden');
+            resultDesert.src = dish.image;
+            resultDesert.removeAttribute('hidden');
+            if(resultDesert.nextElementSibling){
+                resultDesert.nextElementSibling;
+                resultDesert.nextElementSibling.setAttribute('hidden','hidden');
             }
         }else if(dish.category === "drink"){
-            resulDrink.src = dish.image;
-            resulDrink.removeAttribute('hidden');
-            if(resulDrink.nextElementSibling){
-                resulDrink.nextElementSibling;
-                resulDrink.nextElementSibling.setAttribute('hidden','hidden');
+            resultDrink.src = dish.image;
+            resultDrink.removeAttribute('hidden');
+            if(resultDrink.nextElementSibling){
+                resultDrink.nextElementSibling;
+                resultDrink.nextElementSibling.setAttribute('hidden','hidden');
             }
         }
     counterMyMenu.textContent = menu.chosenDishes.length;
@@ -78,7 +89,7 @@ containerBtns.addEventListener('click', (event) => {
             break; 
         case 'delete-menu':
             confirm('¿Deseas eliminar tu menú?');
-            if(!confirm){
+            if(confirm){
                 localStorage.removeItem('menu');
             }else{
                 break;
