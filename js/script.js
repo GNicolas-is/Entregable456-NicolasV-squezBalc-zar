@@ -24,3 +24,26 @@ menu.dishes.forEach(dish => {
     }
 }); 
 
+moreOptions.addEventListener('click', () => {
+    menuFirst.innerHTML = "";
+    menuDesert.innerHTML = "";
+    menuDrink.innerHTML = "";
+
+    menu.randomPlates();
+
+    menu.dishes.forEach(dish => {
+        const card = dish.createCard();
+
+        card.addEventListener('click', () => {
+            menu.selectPlate(dish);
+        })
+
+        if(dish.category === "first"){
+            menuFirst.append(card);
+        }else if (dish.category === 'desert'){
+            menuDesert.append(card);
+        }else{
+            menuDrink.append(card);
+        }
+    })
+})
