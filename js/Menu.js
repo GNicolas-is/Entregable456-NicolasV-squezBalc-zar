@@ -38,7 +38,7 @@ export class Menu{
 
     selectPlate(dish){
         this.dishes.forEach(d => {
-            if(d.number !== dish.number){
+            if(d.number !== dish.number && d.category === dish.category){
                 d.activeCard(false);
             }
         })
@@ -46,8 +46,21 @@ export class Menu{
         dish.activeCard(true);
         this.chosenDishes = this.chosenDishes.filter((d) => d.category !== dish.category);
         this.chosenDishes.push(dish);
-        console.log(this.chosenDishes)
     }
 
+    isComplete(){
+        if(this.chosenDishes.length !== 3){
+            alert('Tu menu no esta completo');
+            return false;
+        }
+
+        return true;
+    }
+
+    saveMenu(){
+        const menu = JSON.stringify(this.chosenDishes);
+
+        localStorage.setItem('menu',menu);
+    }
 
 }

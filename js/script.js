@@ -23,3 +23,4 @@ menu.dishes.forEach(dish => {
         menuDrink.appendChild(card);
     }
 }); 
+
