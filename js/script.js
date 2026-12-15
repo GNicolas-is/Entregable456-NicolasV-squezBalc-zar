@@ -10,6 +10,8 @@ const resulDesert = document.getElementById('result-desert-image');
 const resulDrink = document.getElementById('result-drink-image');
 const counterMyMenu = document.getElementById('counter');
 
+const containerBtns = document.querySelector('.btn-menu');
+
 const menu = new Menu();
 menu.randomPlates();
 
@@ -61,4 +63,19 @@ moreOptions.addEventListener('click', () => {
     menu.randomPlates();
 
     location.reload();
+})
+
+containerBtns.addEventListener('click', (event) => {
+    switch(event.target.id){
+        case 'save-menu':
+            if(menu.isComplete()){
+                menu.saveMenu();
+                alert('Tu menu ha sido guardado');
+            }
+            break; 
+        case 'delete-menu':
+            localStorage.removeItem('menu');
+            alert('Tu menu ha sido eliminado');
+            break;
+    }
 })
