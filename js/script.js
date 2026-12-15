@@ -11,6 +11,7 @@ const resulDrink = document.getElementById('result-drink-image');
 const counterMyMenu = document.getElementById('counter');
 
 const containerBtns = document.querySelector('.btn-menu');
+const menssage = document.getElementById('btn-menu');
 
 const menu = new Menu();
 menu.randomPlates();
@@ -70,12 +71,17 @@ containerBtns.addEventListener('click', (event) => {
         case 'save-menu':
             if(menu.isComplete()){
                 menu.saveMenu();
-                alert('Tu menu ha sido guardado');
+                menssage.textContent = "Tu menu ha sido guardado";
+            }else{
+                menssage.textContent = "Tu menu no ha diso guardado correctamente";    
             }
             break; 
         case 'delete-menu':
-            localStorage.removeItem('menu');
-            alert('Tu menu ha sido eliminado');
-            break;
+            confirm('¿Deseas eliminar tu menú?');
+            if(!confirm){
+                localStorage.removeItem('menu');
+            }else{
+                break;
+            }
     }
 })
