@@ -8,6 +8,7 @@ const moreOptions = document.getElementById('more-options');
 const resulFirst = document.getElementById('result-first-image');
 const resulDesert = document.getElementById('result-desert-image');
 const resulDrink = document.getElementById('result-drink-image');
+const counterMyMenu = document.getElementById('counter');
 
 const menu = new Menu();
 menu.randomPlates();
@@ -40,8 +41,8 @@ menu.dishes.forEach(dish => {
                 resulDrink.nextElementSibling.setAttribute('hidden','hidden');
             }
         }
-
-    });
+    counterMyMenu.textContent = menu.chosenDishes.length;
+});
 
     if(dish.category === "first"){
         menuFirst.appendChild(card);
