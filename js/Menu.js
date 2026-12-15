@@ -3,7 +3,7 @@ import { Dish } from "./Dish.js";
 export class Menu{
     constructor(){
         this.dishes = [];
-        this.chosenDishes = {};
+        this.chosenDishes = [];
     }
 
     randomNumbers(amount,max){
@@ -36,43 +36,18 @@ export class Menu{
         this.createDishes("drink","bebida",2,5);
     }
 
-    selectPlate(section,dish){
-    /**
-     * Con burbujeo, un addEventListener en el 
-     * menu-first(donde van los platos(botones)),
-     * y si el target es igual a "BUTTON" 
-     * se les quita la clase selected a todos y se le pone solo a uno 
-     */
-        section.addEventListener('click',(event)=>{
-            if(event.target.tagName === "BUTTON"){
-                this.dishes.forEach(d => {
-                    d.activeCard(false);
-                    dish.activeCard(true);
-                })
+    selectPlate(dish){
+        this.dishes.forEach(d => {
+            if(d.number !== dish.number){
+                d.activeCard(false);
             }
         })
+
+        dish.activeCard(true);
+        this.chosenDishes = this.chosenDishes.filter((d) => d.category !== dish.category);
+        this.chosenDishes.push(dish);
+        console.log(this.chosenDishes)
     }
 
-    isComplete(){
-        const keyChosen = Object.keys(this.chosenDishes); // Uso Object.keys porque no puedo usar directamente .length, con esto me esta devolviendo [first,desert,drink] y sobre esto pido el length
-        if(keyChosen.length === 3){
-            return true;
-        }
-        return false;
-    }
 
-    localStorageMenu(){
-        if(!this.isComplete()){
-            return false;
-        }
-
-        const saved = {};
-
-        for(const category in this.chosenDishes){
-            saved['category'] = this.chosenDishes[category].number;
-        }
-
-        localStorage.setItem('menu',JSON.stringify(saved));
-        return true;
-    }
 }
