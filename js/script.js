@@ -13,18 +13,39 @@ const counterMyMenu = document.getElementById('counter');
 const containerBtns = document.querySelector('.btn-menu');
 const menssage = document.getElementById('message');
 
+const menssageNoSelected = document.querySelectorAll('.no-selected');
+
 const menu = new Menu();
 menu.randomPlates();
 
 if(localStorage.length > 0){
-    const menu = localStorage.getItem('menu');
-    const recovered = JSON.parse(menu);
-    const menuRecovered = new Menu(
-
-    )
+    const recovered = JSON.parse(localStorage.getItem('menu'));
+    /*const menuRecovered = new Menu(
+        Aqui no se si tengo que intanciar un menu, lo que no me salia era como rellenar el array de dishes y chosenDishes
+    ) */
+    if(recovered[0].category === 'first'){
+        resultFirst.src = recovered[0].image;
+        resultFirst.removeAttribute('hidden');
+        resultFirst.nextElementSibling.setAttribute('hidden','hidden');
+    }
+    if(recovered[1].category === 'desert'){
+        resultDesert.src = recovered[1].image;
+        resultDesert.removeAttribute('hidden');
+        resultDesert.nextElementSibling.setAttribute('hidden','hidden');
+    }
+    if(recovered[2].category === 'drink'){
+        resultDrink.src = recovered[2].image;
+        resultDrink.removeAttribute('hidden');
+        resultDrink.nextElementSibling.setAttribute('hidden','hidden');
+    }
 
 }else{
-    console.log('No hay nada en el LocalStorage');
+    resultFirst.nextElementSibling.setAttribute('hidden','hidden');
+    resultDesert.nextElementSibling.setAttribute('hidden','hidden');
+    resultDrink.nextElementSibling.setAttribute('hidden','hidden');
+    menssageNoSelected[0].removeAttribute('hidden');
+    menssageNoSelected[1].removeAttribute('hidden');
+    menssageNoSelected[2].removeAttribute('hidden');
 }
 
 menu.dishes.forEach(dish => {
